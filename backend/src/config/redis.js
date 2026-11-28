@@ -1,14 +1,11 @@
-const { createClient }  = require('redis');
+const { createClient } = require("redis");
 
 const redisClient = createClient({
-    username: 'default',
-    password: process.env.REDIS_PASS,
-    socket: {
-    //    host: 'redis-11092.crce179.ap-south-1-1.ec2.cloud.redislabs.com',
-    //     port: 11092
-    host: 'redis-11738.c212.ap-south-1-1.ec2.cloud.redislabs.com',
-        port: 11738
-    }
+  url: process.env.REDIS_URL
+});
+
+redisClient.on("error", (err) => {
+  console.error("Redis Client Error:", err.message);
 });
 
 module.exports = redisClient;
